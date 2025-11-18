@@ -1,4 +1,29 @@
-{
-  "image": "mcr.microsoft.com/devcontainers/universal:2",
-  "features": {}
-}
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Painel Gerador de Imagem IA</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-5">
+  <h1 class="mb-3">Gerador de Imagem com IA</h1>
+  <form action="generate.php" method="post">
+    <div class="mb-3">
+      <input type="text" name="prompt" class="form-control" placeholder="Descreva sua imagem..." required>
+    </div>
+    <button type="submit" class="btn btn-primary">Gerar Imagem</button>
+  </form>
+  <hr>
+  <h3>Últimas imagens geradas:</h3>
+  <div id="gallery" class="row">
+    <?php
+      $images = glob("imagens/*.png");
+      foreach(array_reverse($images) as $img){
+          echo "<div class='col-md-3'><img src='$img' class='img-thumbnail mb-2'></div>";
+      }
+    ?>
+  </div>
+</div>
+</body>
+</html>
